@@ -38,6 +38,13 @@
   @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
   footer { margin-top: 48px; color: #555a63; font-size: 13px; }
   @media (max-width: 480px) { .card { flex-wrap: wrap; } .go { width: 100%; text-align: center; } }
+  /* Sunucu kapalıyken: bağlantısı olmayan (data-href) kartlar soluk ve tıklanmaz. */
+  a[data-href] { cursor: default; }
+  .card[data-href]:hover, .mini[data-href]:hover { border-color: var(--line); transform: none; }
+  .card[data-href] .icon, .mini[data-href] .em { opacity: .55; }
+  .card[data-href] .go { background: #2a2e38; color: #c3c7cf; font-weight: 600; white-space: nowrap; }
+  .labhead a[data-href] { color: var(--muted); }
+  .soon { display: block; margin-top: 4px; font-style: normal; font-size: 11.5px; font-weight: 600; color: #c3c7cf; }
 </style>
 </head>
 <body>
@@ -48,7 +55,7 @@
 
   <section class="projects">
     <h2>Projeler</h2>
-    <a class="card" href="https://mr.ertugrulbekmen.com">
+    <a class="card" data-href="https://mr.ertugrulbekmen.com" aria-disabled="true">
       <div class="icon">
         <svg viewBox="0 0 32 32" fill="none" stroke="#e0a040" stroke-width="2.6" stroke-linecap="round">
           <circle cx="16" cy="16" r="10"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8"/>
@@ -58,9 +65,9 @@
         <strong>Ofis Arena</strong>
         <span>Tarayıcıda CS tarzı takım kapışması. Kurulum yok; linke gir, takımını seç, oyna.</span>
       </div>
-      <span class="go">Oyna →</span>
+      <span class="go">Yakında dönecek</span>
     </a>
-    <a class="card" href="https://beyblade.ertugrulbekmen.com">
+    <a class="card" data-href="https://beyblade.ertugrulbekmen.com" aria-disabled="true">
       <div class="icon" style="background:linear-gradient(150deg,#123040,#0a1820);border-color:#1f4a5e">
         <svg viewBox="0 0 32 32" fill="none" stroke="#5fd4f0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 13c3-3 7-4 11-4s8 1 11 4l-4 3H9z"/><path d="M9 16l7 11 7-11"/><circle cx="16" cy="12" r="1.6"/><path d="M3 9c2-2 4-3 6-3M29 9c-2-2-4-3-6-3"/>
@@ -70,9 +77,9 @@
         <strong>Beyblade Battle Royale</strong>
         <span>Topacını kur, 16 kişilik arenaya at, son dönen sen ol. Botlara karşı ya da oda koduyla arkadaşlarınla.</span>
       </div>
-      <span class="go">Oyna →</span>
+      <span class="go">Yakında dönecek</span>
     </a>
-    <a class="card" href="https://efa.ertugrulbekmen.com">
+    <a class="card" data-href="https://efa.ertugrulbekmen.com" aria-disabled="true">
       <div class="icon" style="background:linear-gradient(150deg,#1f2a6b,#141b47);border-color:#c9a24a">
         <svg viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="14" ry="9" fill="#1f2a6b" stroke="#c9a24a" stroke-width="1.6"/><text x="16" y="20" font-size="10" font-style="italic" font-weight="900" text-anchor="middle" fill="#fff" font-family="Georgia, serif">EFA</text></svg>
       </div>
@@ -80,21 +87,21 @@
         <strong>EFA: Ekmek Parası</strong>
         <span>Köyümüze döndük: piksel bir çiftlik ve pastane oyunu. Tuz Gölü kıyısında ek, tahinliyi pişir, Hasan’ı kasada gözle; bir yıl sonra Sadık Bey bilanço soracak.</span>
       </div>
-      <span class="go">Oyna →</span>
+      <span class="go">Yakında dönecek</span>
     </a>
-    <div class="labhead"><span>Laboratuvar · tarayıcı deneyleri</span><a href="https://lab.ertugrulbekmen.com">Tümü →</a></div>
+    <div class="labhead"><span>Laboratuvar · tarayıcı deneyleri</span><a data-href="https://lab.ertugrulbekmen.com" aria-disabled="true">Yakında dönecek</a></div>
     <div class="grid">
-      <a class="mini" href="https://lab.ertugrulbekmen.com/yunus/"><span class="em" style="background:linear-gradient(150deg,#d8f3ee,#9fded6)">🐬</span><span class="mt"><strong>Yunus Jöle</strong><span>Tut, çek, fırlat; jöle gibi sallanır.</span></span></a>
-      <a class="mini" href="https://lab.ertugrulbekmen.com/balina/"><span class="em" style="background:linear-gradient(150deg,#cfe9ea,#7fbcbf)">🦈</span><span class="mt"><strong>Balina Jöle</strong><span>Kril saç, ağzını açıp yutsun.</span></span></a>
-      <a class="mini" href="https://lab.ertugrulbekmen.com/karpuz/"><span class="em" style="background:linear-gradient(150deg,#3a3140,#29242b)">🍉</span><span class="mt"><strong>Örümcekli Karpuz</strong><span>Bıçakla dilimle, örümcekler kaçar.</span></span></a>
-      <a class="mini" href="https://lab.ertugrulbekmen.com/beyin/"><span class="em" style="background:linear-gradient(150deg,#3b2a3a,#22181f)">🧠</span><span class="mt"><strong>Beyin Jöle</strong><span>Dürt, fırlat, elektrik ver.</span></span></a>
-      <a class="mini" href="https://lab.ertugrulbekmen.com/kaplumbaga/"><span class="em" style="background:linear-gradient(150deg,#8fbde8,#f6c9a6)">🐢</span><span class="mt"><strong>Kaplumbağa Dünyası</strong><span>Uçan kaplumbağanın sırtında bir dünya.</span></span></a>
-      <a class="mini" href="https://lab.ertugrulbekmen.com/anka/"><span class="em" style="background:linear-gradient(150deg,#2a1e50,#f08a48)">🔥</span><span class="mt"><strong>Anka Adası</strong><span>Lavlı yanardağ ve bir anka kuşu.</span></span></a>
-      <a class="mini" href="https://lab.ertugrulbekmen.com/mamut/"><span class="em" style="background:linear-gradient(150deg,#071230,#1c3c62)">🦣</span><span class="mt"><strong>Buz Kalesi</strong><span>Mamutun sırtında kale, buz ejderhası.</span></span></a>
-      <a class="mini" href="https://lab.ertugrulbekmen.com/stadyum/"><span class="em" style="background:linear-gradient(150deg,#5aa84a,#3f7a35)">⚽</span><span class="mt"><strong>Çınaraltı Stadı</strong><span>Piksel futbol; pası sen yönlendir.</span></span></a>
-      <a class="mini" href="https://lab.ertugrulbekmen.com/futsal/"><span class="em" style="background:linear-gradient(150deg,#bfe0f2,#2f6fc8)">🏫</span><span class="mt"><strong>Okul Bahçesi Futsal</strong><span>Havada süzülen okulda 5'e 5.</span></span></a>
-      <a class="mini" href="https://lab.ertugrulbekmen.com/tenis/"><span class="em" style="background:linear-gradient(150deg,#cfe0c4,#c8643a)">🎾</span><span class="mt"><strong>Çamlıtepe Açık</strong><span>Tenis: dört zemin, gece-gündüz.</span></span></a>
-      <a class="mini" href="https://lab.ertugrulbekmen.com/hokey/"><span class="em" style="background:linear-gradient(150deg,#eef6fb,#9ab8cc)">🏒</span><span class="mt"><strong>Ardıç Buz Arenası</strong><span>Buz hokeyi, şov ışıkları.</span></span></a>
+      <a class="mini" data-href="https://lab.ertugrulbekmen.com/yunus/" aria-disabled="true"><span class="em" style="background:linear-gradient(150deg,#d8f3ee,#9fded6)">🐬</span><span class="mt"><strong>Yunus Jöle</strong><span>Tut, çek, fırlat; jöle gibi sallanır.</span><em class="soon">Yakında dönecek</em></span></a>
+      <a class="mini" data-href="https://lab.ertugrulbekmen.com/balina/" aria-disabled="true"><span class="em" style="background:linear-gradient(150deg,#cfe9ea,#7fbcbf)">🦈</span><span class="mt"><strong>Balina Jöle</strong><span>Kril saç, ağzını açıp yutsun.</span><em class="soon">Yakında dönecek</em></span></a>
+      <a class="mini" data-href="https://lab.ertugrulbekmen.com/karpuz/" aria-disabled="true"><span class="em" style="background:linear-gradient(150deg,#3a3140,#29242b)">🍉</span><span class="mt"><strong>Örümcekli Karpuz</strong><span>Bıçakla dilimle, örümcekler kaçar.</span><em class="soon">Yakında dönecek</em></span></a>
+      <a class="mini" data-href="https://lab.ertugrulbekmen.com/beyin/" aria-disabled="true"><span class="em" style="background:linear-gradient(150deg,#3b2a3a,#22181f)">🧠</span><span class="mt"><strong>Beyin Jöle</strong><span>Dürt, fırlat, elektrik ver.</span><em class="soon">Yakında dönecek</em></span></a>
+      <a class="mini" data-href="https://lab.ertugrulbekmen.com/kaplumbaga/" aria-disabled="true"><span class="em" style="background:linear-gradient(150deg,#8fbde8,#f6c9a6)">🐢</span><span class="mt"><strong>Kaplumbağa Dünyası</strong><span>Uçan kaplumbağanın sırtında bir dünya.</span><em class="soon">Yakında dönecek</em></span></a>
+      <a class="mini" data-href="https://lab.ertugrulbekmen.com/anka/" aria-disabled="true"><span class="em" style="background:linear-gradient(150deg,#2a1e50,#f08a48)">🔥</span><span class="mt"><strong>Anka Adası</strong><span>Lavlı yanardağ ve bir anka kuşu.</span><em class="soon">Yakında dönecek</em></span></a>
+      <a class="mini" data-href="https://lab.ertugrulbekmen.com/mamut/" aria-disabled="true"><span class="em" style="background:linear-gradient(150deg,#071230,#1c3c62)">🦣</span><span class="mt"><strong>Buz Kalesi</strong><span>Mamutun sırtında kale, buz ejderhası.</span><em class="soon">Yakında dönecek</em></span></a>
+      <a class="mini" data-href="https://lab.ertugrulbekmen.com/stadyum/" aria-disabled="true"><span class="em" style="background:linear-gradient(150deg,#5aa84a,#3f7a35)">⚽</span><span class="mt"><strong>Çınaraltı Stadı</strong><span>Piksel futbol; pası sen yönlendir.</span><em class="soon">Yakında dönecek</em></span></a>
+      <a class="mini" data-href="https://lab.ertugrulbekmen.com/futsal/" aria-disabled="true"><span class="em" style="background:linear-gradient(150deg,#bfe0f2,#2f6fc8)">🏫</span><span class="mt"><strong>Okul Bahçesi Futsal</strong><span>Havada süzülen okulda 5'e 5.</span><em class="soon">Yakında dönecek</em></span></a>
+      <a class="mini" data-href="https://lab.ertugrulbekmen.com/tenis/" aria-disabled="true"><span class="em" style="background:linear-gradient(150deg,#cfe0c4,#c8643a)">🎾</span><span class="mt"><strong>Çamlıtepe Açık</strong><span>Tenis: dört zemin, gece-gündüz.</span><em class="soon">Yakında dönecek</em></span></a>
+      <a class="mini" data-href="https://lab.ertugrulbekmen.com/hokey/" aria-disabled="true"><span class="em" style="background:linear-gradient(150deg,#eef6fb,#9ab8cc)">🏒</span><span class="mt"><strong>Ardıç Buz Arenası</strong><span>Buz hokeyi, şov ışıkları.</span><em class="soon">Yakında dönecek</em></span></a>
     </div>
   </section>
 
